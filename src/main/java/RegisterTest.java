@@ -3,11 +3,14 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.UUID;
 
 public class RegisterTest {
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) {
         ChromeOptions options = new ChromeOptions();
         options.setExperimentalOption("excludeSwitches", new String[]{"enable-automation"}); // tat automation bar
         options.setExperimentalOption("useAutomationExtension", false);             // tat automation bar
@@ -16,12 +19,12 @@ public class RegisterTest {
         chromeDriver.manage().window().maximize(); // maximize windows
         chromeDriver.get("https://demo1.cybersoft.edu.vn"); // home page
 
-        Thread.sleep(3000);
+        WebDriverWait wait = new WebDriverWait(chromeDriver, Duration.ofSeconds(30));
 
         //Pre-condition: User is on Register page
         //Click on 'Đăng Ký' link on the top right
         By byLnkRegister = By.linkText("Đăng Ký");
-        WebElement lnkRegister = chromeDriver.findElement(byLnkRegister);
+        WebElement lnkRegister = wait.until(ExpectedConditions.visibilityOfElementLocated(byLnkRegister));
         lnkRegister.click();
 
         //Step 1: Enter account on 'Tài Khoản' textbox
@@ -33,45 +36,33 @@ public class RegisterTest {
         //khai bao locator kieu By (chưa tìm element)
         By byTxtAccount = By.id("taiKhoan");
         //khai báo web element
-        WebElement txtAccount = chromeDriver.findElement(byTxtAccount);
+        WebElement txtAccount = wait.until(ExpectedConditions.visibilityOfElementLocated(byTxtAccount));
         txtAccount.sendKeys(accountName);
-
-        Thread.sleep(2000);
 
         //Step 2: Enter password
         By byTxtPassword = By.id("matKhau");
-        WebElement txtPassword = chromeDriver.findElement(byTxtPassword);
+        WebElement txtPassword = wait.until(ExpectedConditions.visibilityOfElementLocated(byTxtPassword));
         txtPassword.sendKeys("123456");
-
-        Thread.sleep(2000); // hard sleep (sleep cứng)
 
         //Step 3: Re-enter password
         By byTxtConfirmPassword = By.id("confirmPassWord");
-        WebElement txtConfirmPassword = chromeDriver.findElement(byTxtConfirmPassword);
+        WebElement txtConfirmPassword = wait.until(ExpectedConditions.visibilityOfElementLocated(byTxtConfirmPassword));
         txtConfirmPassword.sendKeys("123456");
-
-        Thread.sleep(2000);
 
         //Step 4: Enter fullname
         By byTxtFullname = By.id("hoTen");
-        WebElement txtFullName = chromeDriver.findElement(byTxtFullname);
+        WebElement txtFullName = wait.until(ExpectedConditions.visibilityOfElementLocated(byTxtFullname));
         txtFullName.sendKeys("John Johnson");
-
-        Thread.sleep(2000);
 
         //Step 5: Enter email
         By byTxtEmail = By.id("email");
-        WebElement txtEmail = chromeDriver.findElement(byTxtEmail);
+        WebElement txtEmail = wait.until(ExpectedConditions.visibilityOfElementLocated(byTxtEmail));
         txtEmail.sendKeys(email);
-
-        Thread.sleep(2000);
 
         //Step 6: Click register
         By byBtnRegister = By.className("MuiButton-label");
-        WebElement btnRegister = chromeDriver.findElement(byBtnRegister);
+        WebElement btnRegister = wait.until(ExpectedConditions.elementToBeClickable(byBtnRegister));
         btnRegister.click();
-
-        Thread.sleep(5000);
 
         chromeDriver.quit(); // Close browser & Quit chromedriver process
     }
